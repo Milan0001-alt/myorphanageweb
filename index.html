@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emmanuel Orphanage Home - Giving Hope to Children</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .hero {
+            background:linear-gradient( rgba(75, 95, 162, 0.8)),
+            url('images/WhatsApp\ Image\ 2025-12-11\ at\ 6.04.53\ AM.jpeg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 6rem 2rem;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #667eea;
+        }
+
+        .children-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .child-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .child-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .child-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .child-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .child-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #667eea;
+        }
+
+        .child-info p {
+            color: #666;
+        }
+
+        .mission-section {
+            background: #f9f9f9;
+            padding: 4rem 2rem;
+        }
+
+        .mission-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .mission-content p {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .stat-box h3 {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-box p {
+            color: #666;
+        }
+
+        .donate-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .donate-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .donate-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 3rem;
+            border-radius: 15px;
+            max-width: 700px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+            animation: slideDown 0.3s;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close {
+            position: absolute;
+            right: 1.5rem;
+            top: 1.5rem;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #999;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .modal-content h2 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .donation-instructions {
+            text-align: left;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .donation-instructions h3 {
+            color: #667eea;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .donation-instructions p {
+            margin-bottom: 1rem;
+        }
+
+        .donation-instructions ul {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .donation-instructions li {
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+@media (max-width: 768px) {
+    .hero h2 {
+        font-size: 2rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .hero {
+        padding: 4rem 1rem;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+
+    .logo h1 {
+        font-size: 1.5rem;
+    }
+
+    .nav-links {
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        font-size: 0.9rem;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+    }
+
+    .container {
+        padding: 2rem 1rem;
+    }
+
+    .children-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .mission-section {
+        padding: 2rem 1rem;
+    }
+
+    .mission-content p {
+        font-size: 1rem;
+    }
+
+    .donate-section {
+        padding: 2rem 1rem;
+    }
+
+    .donate-section h2 {
+        font-size: 1.8rem;
+    }
+
+    .donate-section p {
+        font-size: 1rem;
+    }
+
+    .modal-content {
+        margin: 10% 1rem;
+        padding: 2rem 1.5rem;
+        max-width: 95%;
+    }
+
+    .modal-content h2 {
+        font-size: 1.5rem;
+    }
+
+    .donation-instructions {
+        font-size: 0.9rem;
+    }
+
+    .donation-instructions h3 {
+        font-size: 1.1rem;
+    }
+
+    .donation-instructions ul {
+        margin-left: 1rem;
+    }
+
+    .btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+    }
+
+    footer {
+        padding: 1.5rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo h1 {
+        font-size: 1.2rem;
+    }
+
+    .hero h2 {
+        font-size: 1.5rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .child-image {
+        height: 250px;
+        font-size: 3rem;
+    }
+
+    .modal-content {
+        margin: 5% 0.5rem;
+        padding: 1.5rem 1rem;
+    }
+
+    .close {
+        font-size: 1.5rem;
+        right: 1rem;
+        top: 1rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>Emmanuel Orphanage Home</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#children">Our Children</a></li>
+                <li><a href="#mission">Mission</a></li>
+                <li><a href="#donate">Donate</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h2>Giving Hope & Love to Every Child</h2>
+        <p>Welcome to Emmanuel Orphanage Home, where we provide a safe, nurturing environment for children in need</p>
+        <a href="#donate" class="btn">Support Our Mission</a>
+    </section>
+
+    <section class="container" id="children">
+        <h2 class="section-title">Meet Our Children</h2>
+        <div class="children-grid">
+            <div class="child-card">
+                <div class="child-image"><img src="images/2.jpeg" alt="img" width="100%" height="300px"></div>
+                <div class="child-info">
+                    <h3>Sarah</h3>
+                    <p>Age 8 • Loves painting and storytelling</p>
+                </div>
+            </div>
+            <div class="child-card">
+                <div class="child-image"><img src="images/4.jpeg" alt="img"></div>
+                <div class="child-info">
+                    <h3>Michael</h3>
+                    <p>Age 6 • Dreams of becoming a doctor</p>
+                </div>
+            </div>
+            <div class="child-card">
+                <div class="child-image"><img src="images/1.jpeg" alt="this is an image" width="100%" height="300px"></div>
+                <div class="child-info">
+                    <h3>Grace</h3>
+                    <p>Age 10 • Enjoys singing and dancing</p>
+                </div>
+            </div>
+            <div class="child-card">
+                <div class="child-image"><img src="images/5.jpeg" alt="img" width="100%" height="300px"></div>
+                <div class="child-info">
+                    <h3>David</h3>
+                    <p>Age 12 • Passionate about soccer</p>
+                </div>
+            </div>
+            <div class="child-card">
+                <div class="child-image"><img src="images/3.jpeg" alt="img" width="100%" height="300px"></div>
+                <div class="child-info">
+                    <h3>Joy</h3>
+                    <p>Age 7 • Loves reading adventure books</p>
+                </div>
+            </div>
+            <div class="child-card">
+                <div class="child-image"><img src="images/6.jpeg" alt="img" width="100%" height="300px"></div>
+                <div class="child-info">
+                    <h3>Emmanuel</h3>
+                    <p>Age 9 • Enjoys building and creating</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mission-section" id="mission">
+        <div class="mission-content">
+            <h2 class="section-title">Our Mission</h2>
+            <p>At Emmanuel Orphanage Home, we believe every child deserves love, care, and the opportunity to thrive. Our mission is to provide a safe and nurturing environment where children can grow, learn, and develop into confident, compassionate individuals.</p>
+            <p>We focus on holistic development - providing quality education, healthcare, emotional support, and life skills training to prepare our children for a bright future.</p>
+        </div>
+        <div class="stats">
+            <div class="stat-box">
+                <h3>100+</h3>
+                <p>Children Under Our Care</p>
+            </div>
+            <div class="stat-box">
+                <h3>10</h3>
+                <p>Years of Service</p>
+            </div>
+            <div class="stat-box">
+                <h3>200+</h3>
+                <p>Children Helped</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="donate-section" id="donate">
+        <h2>Make a Difference Today</h2>
+        <p>Your support helps us provide food, shelter, education, and love to children in need</p>
+        <a href="#" class="btn" id="donateBtn">Donate Now</a>
+    </section>
+
+    <!-- Donation Modal -->
+    <div id="donationModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Donation Instructions</h2>
+            <div class="donation-instructions">
+                <p><strong>Thank you for choosing to support Emmanuel Orphanage Home!</strong></p>
+                
+                <h3>How to Donate:</h3>
+                <p>To make donations reachable to us, download the world remit application from your app store sign in and then make your donations.</p>
+                
+                <h3>Bank Transfer Details:</h3>
+                <ul>
+                    <li><strong>Bank Name:</strong> Zenith Bank </li>
+                    <li><strong>Account Name:</strong> Emmanuel Oziabor </li>
+                    <li><strong>Account Number:</strong> 2409970841 </li>
+                    <li><strong>Sort Code/Routing:</strong> 057040136 </li>
+                </ul>
+                
+                <h3>Other Payment Methods:</h3>
+                <p>[Pls contact us here at emmanuelorphanageh4@gmail.com for more infomation.]</p>
+                
+                <h3>Contact Us:</h3>
+                <p>For any questions about donations, please contact us at:</p>
+                <ul>
+                    <li><strong>Email:</strong> emmanuelorphanageh4@gmail.com </li>
+                    <li><strong>Phone:</strong> +2349029284190 </li>
+                </ul>
+                
+                <p><em>All donations are greatly appreciated and go directly to supporting our children.</em></p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Emmanuel Orphanage Home. All rights reserved.</p>
+        <p>Providing hope and love to children in need</p>
+    </footer>
+
+    <script>
+        // Get the modal
+        const modal = document.getElementById('donationModal');
+        const btn = document.getElementById('donateBtn');
+        const span = document.getElementsByClassName('close')[0];
+
+        // When user clicks the button, open the modal
+        btn.onclick = function(e) {
+            e.preventDefault();
+            modal.style.display = 'block';
+        }
+
+        // When user clicks on <span> (x), close the modal
+        span.onclick = function() {
+            modal.style.display = 'none';
+        }
+
+        // When user clicks anywhere outside of the modal, close it
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
